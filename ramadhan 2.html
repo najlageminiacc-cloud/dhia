@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramadan Kareem - Dhia Gabteni</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- General Setup --- */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at bottom, #1a0b2e, #000000);
+            overflow: hidden;
+            font-family: 'Amiri', serif;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* --- Stars Background --- */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+
+        /* --- Lanterns (Fanous) --- */
+        .lantern-container {
+            position: absolute;
+            top: -20px;
+            z-index: 2;
+            animation: swing 3s infinite ease-in-out alternate;
+            transform-origin: top center;
+        }
+        .l-left { left: 15%; animation-duration: 3.5s; }
+        .l-right { right: 15%; animation-duration: 4s; }
+        
+        .string {
+            width: 2px;
+            height: 100px;
+            background: linear-gradient(to bottom, #ffd700, #b8860b);
+            margin: 0 auto;
+        }
+        .lantern-body {
+            width: 50px;
+            height: 70px;
+            background: rgba(255, 215, 0, 0.15);
+            border: 2px solid #ffd700;
+            border-radius: 10px;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 0 20px #ffd700, inset 0 0 10px #ffd700;
+        }
+        
+        /* Internal light */
+        .lantern-body::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 25px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 25px 8px #ffaa00;
+            animation: flicker 0.5s infinite alternate;
+        }
+
+        /* --- Main Message Box --- */
+        .message-box {
+            z-index: 10;
+            position: relative;
+            padding: 30px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 15px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.5s ease;
+            max-width: 600px;
+            width: 85%;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+        }
+
+        /* Arabic Calligraphy Style */
+        .arabic-text {
+            font-family: 'Aref Ruqaa', serif; /* Handwritten style */
+            direction: rtl;
+            line-height: 1.6;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin: 0;
+            color: #ffd700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+            font-family: 'Aref Ruqaa', serif;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: #e0e0e0;
+            font-family: 'Reem Kufi', sans-serif;
+            margin-bottom: 5px;
+            margin-top: 5px;
+        }
+
+        .wishes {
+            font-size: 1.4rem;
+            color: #cccccc;
+            margin: 15px 0;
+        }
+
+        .wishes-arabic {
+            font-size: 1.8rem;
+            color: #ffd700;
+            margin: 15px 0;
+        }
+
+        /* Footer Signature */
+        .footer {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #888;
+            letter-spacing: 1px;
+        }
+        .footer span {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        /* --- Overlay Button --- */
+        #start-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        button {
+            padding: 15px 50px;
+            font-size: 1.5rem;
+            background: linear-gradient(45deg, #ffd700, #daa520);
+            border: none;
+            border-radius: 50px;
+            color: #2b1055;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+            font-family: 'Reem Kufi', sans-serif;
+            transition: transform 0.2s;
+        }
+        button:hover { transform: scale(1.05); }
+
+        /* --- Animations --- */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        @keyframes swing {
+            from { transform: rotate(-4deg); }
+            to { transform: rotate(4deg); }
+        }
+        @keyframes flicker {
+            0% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <audio id="ramadanAudio" loop>
+        <source src="song.mp3" type="audio/mp3">
+    </audio>
+
+    <div id="start-screen">
+        <h2 style="color: #ffd700; margin-bottom: 20px;">Ramadan Kareem</h2>
+        <button onclick="startExperience()">Open / إفتح</button>
+    </div>
+
+    <div class="stars" id="starsContainer"></div>
+
+    <div style="position: absolute; top: 50px; right: 50px; width: 80px; height: 80px; border-radius: 50%; box-shadow: -15px 10px 0 0 #fff; opacity: 0.8; transform: rotate(-15deg);"></div>
+
+    <div class="lantern-container l-left">
+        <div class="string" style="height: 120px;"></div>
+        <div class="lantern-body"></div>
+    </div>
+    
+    <div class="lantern-container l-right">
+        <div class="string" style="height: 150px;"></div>
+        <div class="lantern-body"></div>
+    </div>
+
+    <div class="message-box" id="messageBox">
+        
+        <h1 class="arabic-text">رمضان كريم</h1>
+        
+        <h2>Ramadan Kareem</h2>
+        
+        <hr style="width: 50%; border: 0; border-top: 1px solid rgba(255,215,0,0.3); margin: 20px auto;">
+
+        <p class="wishes">
+            Wishing you a month filled with blessings, light, and happiness.
+        </p>
+
+        <p class="wishes-arabic arabic-text">
+            أتمنى لكم شهراً مليئاً بالخير والبركة<br>
+            من صديقكم ضياء
+        </p>
+
+        <div class="footer">
+            DESIGNED WITH ❤️ BY <span>DHIA GABTENI</span>
+        </div>
+
+    </div>
+
+    <script>
+        // 1. Generate Stars
+        const starContainer = document.getElementById('starsContainer');
+        for(let i=0; i<150; i++) {
+            let star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            
+            // Random size
+            let size = Math.random() * 3;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            
+            // Random twinkle speed
+            star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            star.style.animationDelay = Math.random() * 5 + 's';
+            
+            starContainer.appendChild(star);
+        }
+
+        // 2. Start Animation & Music
+        function startExperience() {
+            const startScreen = document.getElementById('start-screen');
+            const audio = document.getElementById('ramadanAudio');
+            const message = document.getElementById('messageBox');
+
+            startScreen.style.transition = "opacity 1.5s";
+            startScreen.style.opacity = 0;
+            
+            setTimeout(() => {
+                startScreen.style.display = 'none';
+                message.style.opacity = 1;
+                message.style.transform = "translateY(0)";
+            }, 1500);
+
+            audio.volume = 0.6;
+            audio.play().catch(e => console.log("Audio requires interaction"));
+        }
+    </script>
+</body>
+</html>
